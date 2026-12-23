@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Seokmin Ha | MIT Mathematics</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=portrait2">
 <body id="about">
 <main>
 <nav aria-label="Main">
@@ -25,13 +25,35 @@
   <a href="https://scholar.google.com/scholar?hl=en&amp;q=author%3A%22Seokmin+Ha%22" target="_blank" rel="noopener">Google Scholar</a>
 </div>
 </div>
-<div class="portrait"><img src="portrait.jpg" width="270" height="270" alt="Seokmin Ha" style="filter:url(#portrait-detail)"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<filter id="portrait-detail" color-interpolation-filters="sRGB">
-  <feGaussianBlur stdDeviation="0.85" result="soft"/>
-  <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.32" k3="-0.32"/>
-</filter>
-</svg>
+<div class="portrait">
+  <img src="portrait.jpg" width="270" height="270" alt="Seokmin Ha">
+  <canvas aria-hidden="true" hidden></canvas>
+</div>
+<script>
+(() => {
+  const box = document.querySelector('.portrait');
+  const photo = box.querySelector('img');
+  const canvas = box.querySelector('canvas');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+
+  // Downsample once at screen resolution before compositing the circular crop.
+  function render() {
+    if (!photo.naturalWidth) return;
+    const pixels = Math.round(box.clientWidth * window.devicePixelRatio);
+    if (!pixels || (!canvas.hidden && canvas.width === pixels)) return;
+    const side = Math.min(photo.naturalHeight, photo.naturalWidth) / 1.1;
+    const left = (photo.naturalWidth - side) / 2;
+    canvas.width = canvas.height = pixels;
+    context.imageSmoothingQuality = 'high';
+    context.drawImage(photo, left, 0, side, side, 0, 0, pixels, pixels);
+    canvas.hidden = false;
+  }
+  photo.addEventListener('load', render);
+  window.addEventListener('resize', render);
+  render();
+})();
+</script>
 </header>
 
 </main></body></html>
