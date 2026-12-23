@@ -1,0 +1,69 @@
+body {
+  margin: 0;
+  color: #202020;
+  font: 16px/1.48 "Segoe UI", Arial, sans-serif;
+}
+main {
+  max-width: 830px;
+  margin: 0 auto 80px;
+  padding: 0 24px;
+}
+header {
+  display: grid;
+  grid-template-columns: 1fr 230px;
+  align-items: center;
+  gap: 42px;
+}
+img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+h1, h2 { font-weight: 500; margin: 0; }
+header h1 { font-size: 34px; text-align: center; }
+p { margin: 12px 0; }
+nav { display:flex; justify-content:center; gap:clamp(20px,6vw,48px); border-bottom:1px solid #ddd; margin-bottom:38px; }
+a { color: #1565aa; text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; }
+section {
+  margin-top: 36px;
+  border-top: 1px solid #ddd;
+  padding-top: 22px;
+}
+section h1, h2 { font-size: 24px; margin-bottom: 20px; }
+article { margin-bottom: 23px; font-size: 15px; }
+h3 { font-size: 16px; font-weight: 600; margin: 0 0 2px; }
+strong { font-weight: 600; }
+em { color: #444; }
+@media (max-width: 710px) {
+  main { padding: 0 20px; }
+  header { display: flex; flex-direction: column-reverse; gap: 12px; }
+  img { width: 160px; height: 160px; }
+  header h1 { font-size: 30px; }
+  nav { font-size: 14px; }
+  section h1, h2 { font-size: 21px; }
+}
+header h1 { font-family: Helvetica, "Helvetica Neue", Arial, sans-serif; font-weight: 400; letter-spacing: -0.02em; }
+.profile-links { display:flex; align-items:baseline; justify-content:center; gap:10px; margin:22px 0 0; color:#777; position:relative; }
+.profile-links summary { color:#1565aa; cursor:pointer; list-style:none; }
+.profile-links summary::-webkit-details-marker { display:none; }
+.profile-links summary:hover, .profile-links summary:focus-visible { text-decoration:underline; }
+.profile-links details span { position:absolute; top:calc(100% + 8px); left:0; right:0; text-align:center; color:#333; }
+sup { font-size: .78em; line-height: 0; }
+.legend { color: #555; font-size: 14px; margin: -12px 0 20px; }
+@media (max-width: 380px) {
+  nav { font-size: 13px; }
+  .legend { font-size: 12px; }
+}
+html { overflow-y: scroll; }
+nav a { color:#444; padding:18px 0 13px; border-bottom:2px solid transparent; }
+nav a[aria-current], nav a:hover { color:#1565aa; border-color:currentColor; text-decoration:none; }
+dl { display:grid; grid-template-columns: 125px 1fr; gap:12px; margin-bottom:26px; }
+dt { color:#555; font-size:15px; }
+dd { margin:0; }
+@media(max-width:540px) {
+  dl { grid-template-columns:1fr; gap:2px; }
+  dd { margin-bottom:10px; }
+  nav { margin-bottom:24px; }
+}
+
+nav + section { margin-top:0; border:0; padding-top:0; }
