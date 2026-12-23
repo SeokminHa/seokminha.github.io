@@ -10,12 +10,21 @@ main {
 }
 header {
   display: grid;
-  grid-template-columns: 1fr 230px;
+  grid-template-columns: 1fr 270px;
   align-items: center;
   gap: 42px;
 }
-img {
+.portrait {
+  width: 270px;
+  aspect-ratio: 1;
   border-radius: 50%;
+  overflow: hidden;
+}
+.portrait img {
+  display: block;
+  width: 110%;
+  height: 110%;
+  margin-left: -5%;
   object-fit: cover;
 }
 h1, h2 { font-weight: 500; margin: 0; }
@@ -37,7 +46,7 @@ em { color: #444; }
 @media (max-width: 710px) {
   main { padding: 0 20px; }
   header { display: flex; flex-direction: column-reverse; gap: 12px; }
-  img { width: 160px; height: 160px; }
+  .portrait { width: 190px; }
   header h1 { font-size: 30px; }
   nav { font-size: 14px; }
   section h1, h2 { font-size: 21px; }
