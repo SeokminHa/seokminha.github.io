@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Seokmin Ha | MIT Mathematics</title>
-<link rel="stylesheet" href="style.css?v=portrait2">
+<link rel="stylesheet" href="style.css?v=portrait3">
 <body id="about">
 <main>
 <nav aria-label="Main">
@@ -26,34 +26,16 @@
 </div>
 </div>
 <div class="portrait">
-  <img src="portrait.jpg" width="270" height="270" alt="Seokmin Ha">
-  <canvas aria-hidden="true" hidden></canvas>
+  <img src="portrait-270.png" width="270" height="270" alt="Seokmin Ha"
+       sizes="(max-width: 710px) 190px, 270px"
+       srcset="portrait-190.png 190w,
+               portrait-270.png 270w,
+               portrait-338.png 338w,
+               portrait-380.png 380w,
+               portrait-405.png 405w,
+               portrait-540.png 540w,
+               portrait-810.png 810w">
 </div>
-<script>
-(() => {
-  const box = document.querySelector('.portrait');
-  const photo = box.querySelector('img');
-  const canvas = box.querySelector('canvas');
-  const context = canvas.getContext('2d');
-  if (!context) return;
-
-  // Downsample once at screen resolution before compositing the circular crop.
-  function render() {
-    if (!photo.naturalWidth) return;
-    const pixels = Math.round(box.clientWidth * window.devicePixelRatio);
-    if (!pixels || (!canvas.hidden && canvas.width === pixels)) return;
-    const side = Math.min(photo.naturalHeight, photo.naturalWidth) / 1.1;
-    const left = (photo.naturalWidth - side) / 2;
-    canvas.width = canvas.height = pixels;
-    context.imageSmoothingQuality = 'high';
-    context.drawImage(photo, left, 0, side, side, 0, 0, pixels, pixels);
-    canvas.hidden = false;
-  }
-  photo.addEventListener('load', render);
-  window.addEventListener('resize', render);
-  render();
-})();
-</script>
 </header>
 
 </main></body></html>
